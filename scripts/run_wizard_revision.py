@@ -11,6 +11,7 @@ Usage
 -----
   python scripts/run_wizard_revision.py <revision.json> [output.tsv]
                                         [--method cis|de] [--metric WTR]
+                                        [--units mm|inches]
 
 Input JSON format
 -----------------
@@ -346,6 +347,16 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--seed", type=int, default=None,
                         help="Random seed for DE.")
     parser.add_argument("--plot", action="store_true", help="Reserved for legacy revision plots.")
+    parser.add_argument(
+        "--units",
+        choices=("mm", "inches"),
+        default="mm",
+        help=(
+            "Input coordinate units. Use 'inches' to convert Fusion mm JSON "
+            "coordinates, lengths, and line-search distances by 1/25.4 before "
+            "revision optimization."
+        ),
+    )
     args = parser.parse_args(argv[1:])
 
     import numpy as np
@@ -355,6 +366,7 @@ def main(argv: list[str]) -> int:
         build_x_map,
         optimize_modification,
     )
+    from kst_rating_tool.wizard_units import MM_TO_INCH, scale_wizard_payload
 
     input_path = Path(args.input_json).resolve()
     if not input_path.is_file():
@@ -367,6 +379,9 @@ def main(argv: list[str]) -> int:
     except Exception as exc:
         print(f"ERROR: Failed to load JSON: {exc}", file=sys.stderr)
         return 1
+
+    if args.units == "inches":
+        scale_wizard_payload(data, MM_TO_INCH)
 
     analysis_input = data.get("analysis_input") or data  # allow bare analysis JSON too
     optimization = data.get("optimization", {})

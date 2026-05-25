@@ -3,7 +3,7 @@
 Run KST optimization from a generic JSON candidate matrix.
 
 Usage:
-  python scripts/run_wizard_optimization.py <input_json> [output_txt]
+  python scripts/run_wizard_optimization.py <input_json> [output_txt] [--units mm|inches]
 """
 
 from __future__ import annotations
@@ -264,6 +264,15 @@ def main(argv: list[str] | None = None) -> int:
         default=1,
         help="Parallel threads for candidate evaluation (1 = sequential).",
     )
+    parser.add_argument(
+        "--units",
+        choices=("mm", "inches"),
+        default="mm",
+        help=(
+            "Input coordinate units. Use 'inches' to convert Fusion mm JSON "
+            "coordinates and lengths by 1/25.4 before optimization."
+        ),
+    )
     ns = parser.parse_args(argv[1:])
     in_path = ns.input_json.resolve()
     out_path = ns.output_txt.resolve() if ns.output_txt else in_path.with_name("results_wizard_optim.txt")
@@ -277,9 +286,12 @@ def main(argv: list[str] | None = None) -> int:
         sys.path.insert(0, str(src_dir))
 
     from kst_rating_tool import analyze_constraints
+    from kst_rating_tool.wizard_units import MM_TO_INCH, scale_wizard_payload
     from kst_rating_tool.wizard_geometry import constraint_count_errors, geometry_size_warnings
 
     payload = json.loads(in_path.read_text(encoding="utf-8"))
+    if ns.units == "inches":
+        scale_wizard_payload(payload, MM_TO_INCH)
     analysis_input = payload.get("analysis_input", payload)
     opt = payload.get("optimization", {})
     modified = opt.get("modified_constraints", []) or []
@@ -293,7 +305,9 @@ def main(argv: list[str] | None = None) -> int:
     if count_msgs:
         print("Constraint count check failed:\n" + "\n".join(count_msgs), file=sys.stderr)
         return 1
-    geom_msgs = geometry_size_warnings(cs_base)
+    geom_min = 7.0 / 25.4 if ns.units == "inches" else 7.0
+    geom_unit = "in" if ns.units == "inches" else "mm"
+    geom_msgs = geometry_size_warnings(cs_base, min_mm=geom_min, unit_label=geom_unit)
     if geom_msgs:
         print(
             "Geometry size check failed (recommended minimum 7 mm):\n" + "\n".join(geom_msgs),

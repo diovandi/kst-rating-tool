@@ -20,7 +20,7 @@ def case5b_mixed_screw_config(cs, case_path: Path | None = None) -> RevisionConf
             "--revision-mode case5b-mixed-screw can only be used with "
             "case5b_printer_4screws_line.m."
         )
-    if len(cs.points) < 13 or len(cs.pins) < 3:
+    if len(cs.points) < 13 or len(cs.pins) < 4:
         raise ValueError(
             "case5b mixed screw preset requires at least 13 point constraints and 3 pins."
         )
