@@ -1,0 +1,30 @@
+{
+  "case": "case3a_cover_leverage",
+  "baseline": {
+    "WTR": 1.9998,
+    "MRR": 1.5,
+    "MTR": 1.999975,
+    "TOR": 1.3333166666666667
+  },
+  "cis": {
+    "n_eval": 121,
+    "time_s": 2.7422496000071988,
+    "best_wtr": 1.9998,
+    "best_mrr": 1.5,
+    "best_mtr": 1.999975,
+    "best_tor": 1.3333166666666667
+  },
+  "de": {
+    "n_eval": 48,
+    "time_s": 1.1023547999793664,
+    "best_wtr": 1.9564,
+    "best_mrr": 1.4965838548389119,
+    "best_mtr": 1.9941312500000001,
+    "best_tor": 1.332455407394892,
+    "best_x": [
+      -0.9065034563789574,
+      -0.92010816777731
+    ]
+  },
+  "outcome": "Outcome A (faster, close enough)"
+}

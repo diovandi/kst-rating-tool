@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "id": "KstAnalysis",
+  "author": "KST CAD Tool",
+  "description": {
+    "": "KST Constraint Analysis and Optimization Wizard for Fusion 360. Define constraints from the model and run assembly rating analysis."
+  },
+  "version": "1.0.0",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

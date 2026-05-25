@@ -1,0 +1,30 @@
+{
+  "case": "case3c_cover_orient",
+  "baseline": {
+    "WTR": 1.9998,
+    "MRR": 1.5,
+    "MTR": 2.00000625,
+    "TOR": 1.3333375
+  },
+  "cis": {
+    "n_eval": 121,
+    "time_s": 2.444107300019823,
+    "best_wtr": 1.9998,
+    "best_mrr": 1.5,
+    "best_mtr": 2.00000625,
+    "best_tor": 1.3333375
+  },
+  "de": {
+    "n_eval": 48,
+    "time_s": 1.0126532999565825,
+    "best_wtr": 1.997,
+    "best_mrr": 1.3847348788914835,
+    "best_mtr": 2.040759090909091,
+    "best_tor": 1.4737543785585672,
+    "best_x": [
+      -0.0695732251465836,
+      0.007977157013021818
+    ]
+  },
+  "outcome": "Outcome A (faster, close enough)"
+}

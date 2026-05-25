@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -e ".[dev,optimization]"
+
+      - name: Ruff critical checks
+        run: ruff check src tests scripts --select E9,F821,F822,F823
+
+      - name: Type check
+        run: mypy src/kst_rating_tool
+
+      - name: Run tests
+        run: pytest --cov=kst_rating_tool --cov-report=term-missing
+
+      - name: Build Fusion bundle
+        run: python fusion360_addin/build_bundle.py

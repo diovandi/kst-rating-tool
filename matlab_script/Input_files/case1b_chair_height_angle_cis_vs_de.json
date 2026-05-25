@@ -1,0 +1,30 @@
+{
+  "case": "case1b_chair_height_angle",
+  "baseline": {
+    "WTR": 0.191,
+    "MRR": 1.0,
+    "MTR": 1.0007642857142858,
+    "TOR": 1.0007642857142858
+  },
+  "cis": {
+    "n_eval": 121,
+    "time_s": 0.8850877999793738,
+    "best_wtr": 0.2811,
+    "best_mrr": 1.0,
+    "best_mtr": 1.1119690476190474,
+    "best_tor": 1.1119690476190474
+  },
+  "de": {
+    "n_eval": 48,
+    "time_s": 0.3530706000747159,
+    "best_wtr": 0.2807,
+    "best_mrr": 1.0,
+    "best_mtr": 1.10285,
+    "best_tor": 1.10285,
+    "best_x": [
+      -0.9032554939305046,
+      0.8978385193828198
+    ]
+  },
+  "outcome": "Outcome A (faster, close enough)"
+}

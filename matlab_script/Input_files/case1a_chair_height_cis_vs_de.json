@@ -1,0 +1,29 @@
+{
+  "case": "case1a_chair_height",
+  "baseline": {
+    "WTR": 0.191,
+    "MRR": 1.0,
+    "MTR": 1.0007642857142858,
+    "TOR": 1.0007642857142858
+  },
+  "cis": {
+    "n_eval": 11,
+    "time_s": 0.07882430008612573,
+    "best_wtr": 0.191,
+    "best_mrr": 1.0,
+    "best_mtr": 1.0083857142857142,
+    "best_tor": 1.0083857142857142
+  },
+  "de": {
+    "n_eval": 30,
+    "time_s": 0.21685999992769212,
+    "best_wtr": 0.191,
+    "best_mrr": 1.0,
+    "best_mtr": 1.001952380952381,
+    "best_tor": 1.001952380952381,
+    "best_x": [
+      -0.12980587999392412
+    ]
+  },
+  "outcome": "Outcome C (new optimum, different region)"
+}

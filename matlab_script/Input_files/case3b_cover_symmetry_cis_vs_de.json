@@ -1,0 +1,30 @@
+{
+  "case": "case3b_cover_symmetry",
+  "baseline": {
+    "WTR": 1.6664,
+    "MRR": 1.5,
+    "MTR": 2.08325625,
+    "TOR": 1.3888375
+  },
+  "cis": {
+    "n_eval": 121,
+    "time_s": 2.7717824999708682,
+    "best_wtr": 1.6664,
+    "best_mrr": 1.5,
+    "best_mtr": 2.08325625,
+    "best_tor": 1.3888375
+  },
+  "de": {
+    "n_eval": 48,
+    "time_s": 1.1090438000392169,
+    "best_wtr": 1.6478000000000002,
+    "best_mrr": 1.4894421805225675,
+    "best_mtr": 2.06765625,
+    "best_tor": 1.38820846961281,
+    "best_x": [
+      -0.0695732251465836,
+      0.007977157013021818
+    ]
+  },
+  "outcome": "Outcome A (faster, close enough)"
+}
