@@ -20,7 +20,7 @@ One-time analysis: define the constraint set; the script computes WTR, MTR, TOR,
 
 All coordinates and vectors are in the same global coordinate system (e.g. part or assembly CS).
 
-**Unit convention:** Positions and lengths are stored in **millimeters** (mm) in the JSON file. Direction vectors are dimensionless unit vectors. The analysis script (`run_wizard_analysis.py`) accepts an optional `--units inches` flag that divides all positional coordinates and lengths by 25.4 before analysis; this is used when comparing CAD output against inch-scale reference data (e.g. dissertation baselines computed in inches). Direction vectors are never scaled.
+**Unit convention:** Positions and lengths are stored in **millimeters** (mm) in the JSON file. Direction vectors are dimensionless unit vectors. The analysis and optimization scripts (`run_wizard_analysis.py`, `run_wizard_optimization.py`, and `run_wizard_revision.py`) accept an optional `--units inches` flag that divides positional coordinates, lengths, and line-search distances by 25.4 before execution; this is used when comparing CAD output against inch-scale reference data (e.g. dissertation baselines computed in inches). Direction vectors are never scaled.
 
 ### 1.2 Version history
 

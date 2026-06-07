@@ -6,6 +6,7 @@ import sys
 import json
 
 import numpy as np
+import pytest
 
 from kst_rating_tool import ConstraintSet, PointConstraint, analyze_constraints_detailed
 from kst_rating_tool.optimization import optim_main_red, sens_analysis_orient, sens_analysis_pos
@@ -248,6 +249,64 @@ def test_run_wizard_optimization_supports_hoc_line_and_plane_candidates(tmp_path
     assert proc.returncode == 0, proc.stderr or proc.stdout
     lines = out_txt.read_text(encoding="utf-8").strip().splitlines()
     assert len(lines) >= 5  # header + 2x2 candidates
+
+
+def test_wizard_unit_conversion_scales_optimization_payload():
+    from kst_rating_tool.wizard_units import MM_TO_INCH, scale_wizard_payload
+
+    payload = {
+        "analysis_input": {
+            "version": 2,
+            "point_contacts": [[25.4, 50.8, 76.2, 0, 0, 1]],
+            "pins": [[25.4, 0, 0, 0, 1, 0]],
+            "lines": [[25.4, 0, 0, 1, 0, 0, 0, 0, 1, 50.8]],
+            "planes": [[0, 0, 25.4, 0, 0, 1, 2, 50.8]],
+        },
+        "optimization": {
+            "modified_constraints": [
+                {
+                    "type": "point",
+                    "index": 1,
+                    "search_space": {"type": "line", "origin": [25.4, 0, 0], "half_length": 50.8},
+                }
+            ],
+            "groups": [
+                {
+                    "rev_type": "line",
+                    "srch_spc": [25.4, 0, 0, 0, 1, 0, 50.8],
+                    "search_space": {
+                        "type": "line",
+                        "origin": [0, 25.4, 0],
+                        "direction": [0, 1, 0],
+                        "half_length": 50.8,
+                    },
+                }
+            ],
+            "candidate_matrix": [
+                {
+                    "type": "line",
+                    "index": 1,
+                    "candidates": [[25.4, 0, 0, 1, 0, 0, 0, 0, 1, 50.8]],
+                }
+            ],
+        },
+    }
+
+    scale_wizard_payload(payload, MM_TO_INCH)
+
+    assert payload["analysis_input"]["point_contacts"][0][:3] == pytest.approx([1.0, 2.0, 3.0])
+    assert payload["analysis_input"]["pins"][0][:3] == pytest.approx([1.0, 0.0, 0.0])
+    assert payload["analysis_input"]["lines"][0][0] == pytest.approx(1.0)
+    assert payload["analysis_input"]["lines"][0][9] == pytest.approx(2.0)
+    assert payload["analysis_input"]["planes"][0][2] == pytest.approx(1.0)
+    assert payload["analysis_input"]["planes"][0][7] == pytest.approx(2.0)
+    assert payload["optimization"]["modified_constraints"][0]["search_space"]["origin"] == pytest.approx([1.0, 0.0, 0.0])
+    assert payload["optimization"]["modified_constraints"][0]["search_space"]["half_length"] == pytest.approx(2.0)
+    assert payload["optimization"]["groups"][0]["srch_spc"] == pytest.approx([1.0, 0.0, 0.0, 0, 1, 0, 2.0])
+    assert payload["optimization"]["groups"][0]["search_space"]["origin"] == pytest.approx([0.0, 1.0, 0.0])
+    assert payload["optimization"]["groups"][0]["search_space"]["half_length"] == pytest.approx(2.0)
+    assert payload["optimization"]["candidate_matrix"][0]["candidates"][0][0] == pytest.approx(1.0)
+    assert payload["optimization"]["candidate_matrix"][0]["candidates"][0][9] == pytest.approx(2.0)
 
 
 def test_run_wizard_revision_script_smoke(tmp_path: Path):
